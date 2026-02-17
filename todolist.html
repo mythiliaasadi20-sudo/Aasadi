@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List</title>
+</head>
+<body>
+
+<input type="text" id="d1">
+<button onclick="addTodo()">Add</button>
+<button id="d1"></button>
+<button id="d2"> delete</button>
+<ul id="d4"></ul>
+
+<script>
+
+var todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+function generateUI() {
+    var ul = document.getElementById("d4");
+    ul.innerHTML = "";
+
+    for (var i = 0; i < todos.length; i++) {
+        var li = document.createElement("li");
+        li.innerText = todos[i];
+
+        d2.onclick = (function(index) {
+            return function() {
+                deleteTodo(index);
+            }
+        })(i);
+
+        ul.appendChild(li);
+    }
+}
+
+function addTodo() {
+    var value = document.getElementById("d1").value;
+
+    if (value != "") {
+        todos.push(value);
+        localStorage.setItem("todos", JSON.stringify(todos));
+        document.getElementById("d1").value = "";
+        generateUI();
+    }
+}
+
+function deleteTodo(index) {
+    todos.splice(index, 1);
+    localStorage.setItem("todos", JSON.stringify(todos));
+    generateUI();
+}
+
+generateUI();
+
+</script>
+
+</body>
+</html>

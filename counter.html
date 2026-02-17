@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1> Count :<span id="d1"></span></h1>
+    <button onclick="incCounter()">Increment</button>
+    <button onclick="decounter()">decrement</button>
+    <script>
+        var c = localStorage.getItem("count")
+         if (c === null) {
+            c = 0;
+        } else {
+            c = parseInt(c);
+        }
+
+        document.getElementById("d1").innerText = c;
+
+        
+        function incCounter() {
+            c++;
+            localStorage.setItem("count",c)
+            document.getElementById("d1").innerText = c;
+        }
+        function decounter() {
+            c--;
+            localStorage.setItem("count", c);
+            document.getElementById("d1").innerText=c;
+        }
+    </script>
+</body>
+
+</html>
